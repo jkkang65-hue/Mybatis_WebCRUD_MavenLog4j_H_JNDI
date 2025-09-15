@@ -1,0 +1,23 @@
+@ 2016. 1. 03
+ Apache Tiles 2.2.2 추가
+
+
+@ 2016. 1. 17
+ ojdbc6-11.1.0.7.0.jar pom.xml에 추가
+
+ 
+@ 2016. 1. 24
+ Apache Tiles 배치 (Header, Menu, Body, Footer)
+  
+ 
+@ 2016. 2. 13
+ Login, Logout 기능 추가 중
+ 
+ 
+@ 2017. 8. 10
+ Mybatis, Log4j, SQL 로그 설정
+
+
+@ 2024. 7. 12
+ Tomcat JNDI설정(DBCP)
+ Java Ap에서 DB 연결 부분 커멘트처리

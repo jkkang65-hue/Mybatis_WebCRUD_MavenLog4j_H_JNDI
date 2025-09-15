@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><project-modules id="moduleCoreId" project-version="1.5.0">
+	<wb-module deploy-name="Mybatis_WebCRUD_MavenLog4j_H_JNDI">
+        <wb-resource deploy-path="/" source-path="/target/m2e-wtp/web-resources"/>
+        <wb-resource deploy-path="/" source-path="/src/main/webapp" tag="defaultRootSource"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/src/main/resources"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/src/main/java"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/src/main/webapp"/>
+		<property name="context-root" value="Mybatis_WebCRUD_MavenLog4j_H_JNDI"/>
+		<property name="java-output-path" value="/Mybatis_WebCRUD_MavenLog4j_H_JNDI/build/classes"/>
+	</wb-module>
+</project-modules>

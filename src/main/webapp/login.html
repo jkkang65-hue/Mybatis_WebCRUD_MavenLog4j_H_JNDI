@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+  <title>Modal Login Window Demo</title>
+  <link rel="shortcut icon" href="http://designshack.net/favicon.ico">
+  <link rel="icon" href="http://designshack.net/favicon.ico">
+  <link rel="stylesheet" type="text/css" media="all" href="css/style.css">
+  <script type="text/javascript" src="js/script.js"></script>
+  <script type="text/javascript" src="js/jquery-1.9.1.min.js"></script>
+  <script type="text/javascript" charset="utf-8" src="js/jquery.leanModal.min.js"></script>
+  <!-- jQuery plugin leanModal under MIT License http://leanmodal.finelysliced.com.au/ -->
+  
+<script type="text/javascript">
+
+	function validateForm() {
+// 		var form = document.insert_member_form;
+	
+// 	if (!form.memberCode.value) {
+// 		alert("회원코드 입력하세요.");
+// 		form.memberCode.focus();
+
+// 		return false;
+// 	}
+// 		var x = document.forms["loginform"]["username"].value;
+// 		var y = document.forms["loginform"]["password"].value;
+		var form = document.loginform;
+		
+		//if (x == null || x == "" & y == null || y == " ") {
+		if (!form.username.value) {
+			alert("Username Form must be filled.");
+			form.username.focus();	
+			return false;
+		}
+		
+		if (!form.password.value) {
+			alert("Password Form must be filled.");
+			form.password.focus();	
+			return false;
+		}
+	
+		return true;
+	}
+</script>  
+  
+</head>
+
+<body>
+  <div id="topbar"><a href="http://designshack.net">Back to Design Shack</a></div>
+  <div id="w">
+    <div id="content">
+      <h1>Welcome to the Login</h1>
+      <p>로그인을 하셔야만 사용이 가능합니다. 아래 Modal Login을 누르십시오.</p>
+<!--       <center><a href="#loginmodal" class="flatbtn" id="modaltrigger">Modal Login</a></center> -->
+      <center><a href="javascript:loginFormServlet('loginForm.do');">Login</a></center>
+    </div>
+  </div>
+  
+<div id="loginmodal" style="display:none;">
+    <h1>User Login</h1>
+
+	<form id="loginform" name="loginform" method="post"	action="loginProcess.do" onsubmit="return validateForm()">
+		<label for="username">Username:</label> <input type="text" name="username" id="username" class="txtfield" tabindex="1">
+		<label for="password">Password:</label> <input type="password" name="password" id="password" class="txtfield" tabindex="2">
+	<div class="center">
+		<input type="submit" name="loginbtn" id="loginbtn" class="flatbtn-blu hidemodal" value="Log In" tabindex="3">
+	</div>
+	</form>
+
+</div>
+  
+  
+  
+  
+  
+  
+  
+<script type="text/javascript">
+$(function(){
+//   $('#loginform').submit(function(e){
+// 	  alert("###");
+	  
+//     return false;
+//   });
+  
+  $('#modaltrigger').leanModal({ top: 110, overlay: 0.45, closeButton: ".hidemodal" });
+});
+</script>
+</body>
+</html>

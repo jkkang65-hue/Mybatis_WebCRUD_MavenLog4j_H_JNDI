@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="Person">
+
+	<resultMap id="result" type="Person">
+		<result property="id" column="id" />
+		<result property="name" column="name" />
+		<result property="sex" column="sex" />
+		<result property="age" column="age" />
+		<result property="rcount" column="rcount" />
+		<result property="date" column="date" />
+	</resultMap>
+
+	<!-- <select id="selectAll" parameterType="hashmap" resultMap="result"> -->
+	<!-- SELECT * FROM persons ORDER BY -->
+	<!-- <if test="column != null and column.equals('id')">id</if> -->
+	<!-- <if test="column != null and column.equals('name')">name</if> -->
+	<!-- <if test="column != null and column.equals('age')">age</if> -->
+	<!-- <if test="sort != null and sort.equals('DESC')">DESC</if> -->
+	<!-- <if test="offset != null and recordsPerPage != null"> -->
+	<!-- LIMIT #{offset}, #{recordsPerPage} -->
+	<!-- </if> -->
+	<!-- </select> -->
+
+	<select id="selectAll" parameterType="hashmap" resultMap="result">
+		SELECT id,
+		name,
+		sex,
+		age,
+		rcount,
+		DATE_FORMAT(date, '%Y-%m-%d') as date,
+		birth
+		FROM persons
+		<!-- <if test="column != null and column.equals('id')">id</if> -->
+		<!-- <if test="column != null and column.equals('name')">name</if> -->
+		<!-- <if test="column != null and column.equals('age')">age</if> -->
+
+		<if test="sortItem != null and sortItem.equals('ID')">ORDER BY ID</if>
+		<if test="sortItem != null and sortItem.equals('NAME')">ORDER BY NAME</if>
+		<if test="sortItem != null and sortItem.equals('AGE')">ORDER BY AGE</if>
+		<if test="sortMethod != null and sortMethod.equals('DESC')">DESC</if>
+		<if test="sortMethod != null and sortMethod.equals('ASC')">ASC</if>
+		<if test="offset != null and recordsPerPage != null">
+			LIMIT #{offset}, #{recordsPerPage}
+		</if>
+	</select>
+
+	<select id="selectSearchAll" parameterType="hashmap" resultMap="result">
+		SELECT id,
+		name,
+		sex,
+		age,
+		rcount,
+		DATE_FORMAT(date, '%Y-%m-%d') as date,
+		birth
+		FROM persons
+		WHERE
+		<if test="cri.keyfield != null and cri.keyfield.equals('name')">name</if>
+		<if test="cri.keyfield != null and cri.keyfield.equals('sex')">sex</if>
+		<if test="cri.keyfield != null and cri.keyfield.equals('age')">age</if>
+
+		<if test="cri.compare != null and cri.compare.equals('equals')">
+			= #{cri.keyword}
+		</if>
+		<if test="cri.compare != null and cri.compare.equals('contains')">
+			LIKE CONCAT('%', #{cri.keyword}, '%')
+		</if>
+
+		<if test="sortItem != null and sortItem.equals('ID')">ORDER BY ID</if>
+		<if test="sortItem != null and sortItem.equals('NAME')">ORDER BY NAME</if>
+		<if test="sortItem != null and sortItem.equals('AGE')">ORDER BY AGE</if>
+		<if test="sortMethod != null and sortMethod.equals('DESC')">DESC</if>
+		<if test="sortMethod != null and sortMethod.equals('ASC')">ASC</if>
+		<if test="offset != null and recordsPerPage != null">
+			LIMIT #{offset}, #{recordsPerPage}
+		</if>
+	</select>
+
+	<select id="selectById" parameterType="int" resultMap="result">
+		SELECT *
+		FROM persons WHERE id = #{id}
+	</select>
+
+	<select id="selectCount" resultType="int">
+		SELECT COUNT(*) FROM persons
+	</select>
+
+	<select id="selectSearchCount" parameterType="hashmap"
+		resultType="int">
+		SELECT COUNT(*)
+		FROM persons
+		WHERE
+		<if test="cri.keyfield != null and cri.keyfield.equals('name')">name</if>
+		<if test="cri.keyfield != null and cri.keyfield.equals('sex')">sex</if>
+		<if test="cri.keyfield != null and cri.keyfield.equals('age')">age</if>
+
+		<if test="cri.compare != null and cri.compare.equals('equals')">
+			= #{cri.keyword}
+		</if>
+		<if test="cri.compare != null and cri.compare.equals('contains')">
+			LIKE CONCAT('%', #{cri.keyword}, '%')
+		</if>
+	</select>
+
+
+	<insert id="insert" parameterType="com.vo.Person"
+		useGeneratedKeys="true" keyProperty="id">
+		INSERT INTO persons (name, sex, age, birth) VALUES (#{name}, #{sex}, #{age},
+		#{birth});
+	</insert>
+
+	<update id="update" parameterType="Person">
+		UPDATE persons SET name =
+		#{name}, sex = #{sex}, age = #{age}, birth = #{birth} WHERE id = #{id}
+	</update>
+
+	<update id="updateRcount" parameterType="int">
+		UPDATE persons SET
+		rcount = rcount + 1 WHERE id = #{id}
+	</update>
+
+	<delete id="delete" parameterType="int">
+		DELETE from persons WHERE id = #{id}
+	</delete>
+
+</mapper>

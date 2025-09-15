@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+
+<style>
+
+	.aaa {								/* position: static 일땐 left, top, right, bottom 사용불가 */
+		background-color: yellow;
+		border: 1px solid black;
+		width: 50px;
+		height: 50px;
+	}
+
+	.pink {
+		background-color: pink;
+		position: relative;
+		top: 50px;
+		left: 50px;
+	
+	}
+		
+	.bbb {
+ 		/*position: absolute;*/				/* absolute 는 절대좌표 */
+		position: relative;				/* relative를 써야, left, top이 먹음 */
+		border: 1px solid black;
+		left: 100px;
+		background-color: green;
+		width: 50px;
+		height: 50px;
+	}
+	
+	.ccc {
+		background-color: red;
+/* 		position: absolute; */
+		
+/* 		width: 100%; */
+/* 		bottom: 1px; */
+/* 		height: 50px; */
+ 		width: 50px; 
+ 		height: 50px; 
+	}
+
+	
+</style>
+
+</head>
+
+<body>
+
+<!-- <div class="header">This is a header</div> -->
+<!-- <div class="footer">This is a footer</div> -->
+
+
+<div class="aaa">aaa의 영역</div>
+<div class="pink">
+	<div class="bbb">bbb의 영역</div>
+	<div class="ccc">ccc의 영역</div>
+</div>
+
+
+
+</body>
+
+</html>
